@@ -1,6 +1,7 @@
 import { Projects } from "@/components/projects";
 import { Profile } from "@/components/profile";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Experience } from "@/components/experience";
 
 
 
@@ -22,6 +23,12 @@ export default function Home() {
 
           <TabsContent value="projects" className="overflow-y-auto">
             <Projects />
+          </TabsContent>
+
+          <TabsContent value="experience">
+            <div className="w-full max-w-full">
+              <Experience />
+            </div>
           </TabsContent>
         </Tabs>
 
