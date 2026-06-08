@@ -1,8 +1,6 @@
 import Image from "next/image"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "./ui/card"
 import { projects } from "../lib/data"
-import ReactMarkdown from "react-markdown"
-import remarkGfm from "remark-gfm"
 import Link from "next/link"
 import { FaCode } from "react-icons/fa"
 import { FiExternalLink } from "react-icons/fi"
@@ -16,17 +14,17 @@ export const Projects = () => {
 
   return (
     <>
-      <div className="pb-4">
+      <div className="py-4 pl-2">
         <h1 className="text-2xl font-bold">Projects</h1>
       </div>
       <div>
-        {Array.from({ length: 3 }, () => projects[0]).map((project, index) => (
+        {projects.map((project, index) => (
           <div key={index} className="hover:border hover:borde-2 hover:border-gray-900 p-2">
             <Card className="border-none shadow-none p-0">
               <div className="flex gap-12 items-start">
                 <div>
                   <Image
-                    src={project.image}
+                    src={project.image || "/project.png"}
                     alt="Project 2"
                     className="h-56 w-56 rounded-lg object-cover"
                     width={224}
@@ -38,11 +36,16 @@ export const Projects = () => {
                     <CardTitle className="text-left pt-4">{project.name}</CardTitle>
                   </CardHeader>
                   <CardContent className="p-0">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                      {project.description}
-                    </ReactMarkdown>
+                    {project.description.map((line, i) => (
+                      <p key={i} className="mb-1 text-sm sm:text-base flex items-start gap-2">
+                        <span className="font-bold text-gray-500">•</span>
+                        <span>{line}</span>
+                      </p>
+                    ))}
                   </CardContent>
                   <CardFooter className="flex items-center gap-8 pt-4 px-0">
+                    {
+                    project.source &&
                     <Link
                       href={project.source}
                       target="_blank"
@@ -52,6 +55,7 @@ export const Projects = () => {
                       <FaCode size={16} />
                       View Source
                     </Link>
+                    }
 
                     {project.live && (
                       <Link

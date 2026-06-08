@@ -7,6 +7,9 @@ import { experience } from "@/lib/data"
 export const Experience = () => {
   return (
     <div className="space-y-6">
+      <div className="py-4 pl-2">
+        <h1 className="text-2xl font-bold">Experience</h1>
+      </div>
       {experience.map((exp, index) => (
         <Card key={index} className="border rounded-lg">
           <CardHeader>
