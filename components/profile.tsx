@@ -55,7 +55,7 @@ export const Profile = () => {
                 height={96}
               />
             </div>
-            <CardTitle className="text-center pt-4">{profile.name}</CardTitle>
+            <CardTitle className="text-center text-xl pt-4">{profile.name}</CardTitle>
           </CardHeader>
 
           <CardContent>
@@ -68,8 +68,8 @@ export const Profile = () => {
 
       <div className="sm:w-2/3">
         <Card className="border-none shadow-none">
-          <CardHeader className="pt-16">
-            <CardTitle>{profile.title}</CardTitle>
+          <CardHeader className="pt-2">
+            <CardTitle className="text-xl">{profile.title}</CardTitle>
           </CardHeader>
 
           <CardContent>

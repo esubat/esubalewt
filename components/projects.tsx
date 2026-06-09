@@ -13,11 +13,13 @@ function ProjectCard({
   source,
   live,
 }: (typeof projects)[number]) {
-  const imageSrc = image || "/project.png"
+  
+  const imageSrc = image?.src || "/project.png"
+  const bgColor = image?.bg || "bg-transparent"
 
   return (
     <article className="flex w-72 shrink-0 flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm">
-      <div className="relative flex h-36 w-full items-center justify-center overflow-hidden rounded-lg bg-muted">
+      <div className={`relative flex h-36 w-full items-center justify-center overflow-hidden rounded-lg ${bgColor || "bg-transparent"}`}>
         <Image
           src={imageSrc}
           alt={name}
