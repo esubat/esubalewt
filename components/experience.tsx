@@ -6,11 +6,12 @@ import { experience } from "@/lib/data"
 
 export const Experience = () => {
   return (
-    <div className="relative space-y-6 pl-10">
-      <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300" />
+    <div>
       <div className="py-4 pl-2">
         <h1 className="text-2xl font-bold">Experience</h1>
       </div>
+    <div className="relative space-y-6 pl-10">
+      <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300" />
       {experience.map((exp, index) => (
         <div key={index} className="relative">
           <div className="absolute left-[-1.625rem] top-6 h-3 w-3 rounded-full bg-gray-400 ring-4 ring-white" />
@@ -38,5 +39,6 @@ export const Experience = () => {
         </div>
       ))}
     </div>
+  </div>
   )
 }
