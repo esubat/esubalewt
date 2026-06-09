@@ -13,12 +13,12 @@ export default function Home() {
         <Profile />
         <Skills />
 
-        <Tabs defaultValue="projects" className="py-4">
+        <Tabs defaultValue="projects" className="pt-6 w-full">
           <TabsList variant="line">
-            <TabsTrigger value="projects">
+            <TabsTrigger className="text-2xl" value="projects">
               Projects
             </TabsTrigger>
-            <TabsTrigger value="experience">
+            <TabsTrigger className="text-2xl" value="experience">
               Experience
             </TabsTrigger>
           </TabsList>

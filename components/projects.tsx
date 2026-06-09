@@ -17,9 +17,11 @@ export const Projects = () => {
       <div className="py-4 pl-2">
         <h1 className="text-2xl font-bold">Projects</h1>
       </div>
-      <div>
+      <div className="relative space-y-6 pl-10">
+        <div className="absolute left-4 top-0 bottom-0 w-px bg-gray-300" />
         {projects.map((project, index) => (
-          <div key={index} className="hover:border hover:borde-2 hover:border-gray-900 p-2">
+          <div key={index} className="relative hover:border hover:borde-2 hover:border-gray-900 p-2">
+            <div className="absolute left-[-1.625rem] top-6 h-3 w-3 rounded-full bg-gray-400 ring-4 ring-white" />
             <Card className="border-none shadow-none p-0">
               <div className="flex gap-12 items-start">
                 <div>
@@ -74,7 +76,7 @@ export const Projects = () => {
             </Card>
           </div>
         ))}
-      </div >
+      </div>
 
     </>
   )
